@@ -2,7 +2,7 @@
 # Clone (or update) every homelab component next to this repo.
 set -euo pipefail
 
-OWNER=${OWNER:-Alh1nai}
+OWNER=${OWNER:-missingarm}
 REPOS=(tailnet-edge-gateway pi5-selfhosted-stack luks-btrfs-nas)
 DEST=$(cd "$(dirname "$0")/.." && pwd)
 
