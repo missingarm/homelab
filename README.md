@@ -1,6 +1,6 @@
 # 🏠 homelab
 
-**My self-hosted infrastructure: a small VPS as the public front door, a Raspberry Pi 5 doing the work, and a private WireGuard tailnet between them. Zero ports open at home.**
+**Our self-hosted infrastructure, built and run together with a friend: a small VPS as the public front door, a Raspberry Pi 5 doing the work, and a private WireGuard tailnet between them. Zero ports open at home.**
 
 This repo is the map. Each piece lives in its own repo so you can use it on its own.
 
@@ -35,7 +35,7 @@ flowchart LR
 
     CADDY ==>|WireGuard tunnel<br/>ACL: service ports only| CORE
     CADDY ==> MEDIA
-    DEV[💻📱 My devices] -.->|login + keys| HS
+    DEV[💻📱 Our devices] -.->|login + keys| HS
     DEV ==>|peer-to-peer| PI
     LAN[🏠 LAN] --> PI
     NAS -.->|restic, encrypted| VPS
@@ -44,13 +44,13 @@ flowchart LR
 ## Design decisions
 
 **Why a VPS in front instead of port-forwarding?**
-My home IP never appears in DNS, and CGNAT doesn't matter. If the VPS is compromised, the headscale ACL limits it to the five published service ports on the Pi. It can't SSH into my LAN.
+Our home IP never appears in DNS, and CGNAT doesn't matter. If the VPS is compromised, the headscale ACL limits it to the five published service ports on the Pi. It can't SSH into our LAN.
 
 **Why headscale instead of Tailscale's hosted control plane?**
-I own the coordination server, the node keys and the ACLs. The embedded DERP relay on the VPS means devices on restrictive networks still connect without depending on third-party relays.
+We own the coordination server, the node keys and the ACLs. The embedded DERP relay on the VPS means devices on restrictive networks still connect without depending on third-party relays.
 
 **Why encrypt the NAS but not the boot disk?**
-The data that matters (files, password vault, backups) is on the NAS. The Pi can reboot unattended into a working OS that I can SSH into, and the data stays locked until I type the passphrase. The trade-off (no protection against boot-disk tampering) is written down in the [threat model](https://github.com/Alh1nai/luks-btrfs-nas#threat-model).
+The data that matters (files, password vault, backups) is on the NAS. The Pi can reboot unattended into a working OS that we can SSH into, and the data stays locked until someone types the passphrase. The trade-off (no protection against boot-disk tampering) is written down in the [threat model](https://github.com/Alh1nai/luks-btrfs-nas#threat-model).
 
 **Why make an empty directory immutable?**
 Docker starts containers before the NAS is unlocked. Without the guard, Nextcloud would happily initialize a fresh, empty instance on the root disk. `chattr +i` makes that fail loudly instead.
@@ -95,6 +95,10 @@ Full checklist: [docs/build-order.md](docs/build-order.md)
 - [ ] Prometheus + Grafana + cAdvisor monitoring
 - [ ] SMS → n8n → expense ledger → monthly PDF report pipeline
 - [ ] Automated restore test in CI
+
+## Credits
+
+Designed, built and run together by [@Alh1nai](https://github.com/Alh1nai) and a friend. It's our shared lab.
 
 ## License
 
